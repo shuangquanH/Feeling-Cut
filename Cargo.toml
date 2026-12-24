@@ -1,0 +1,33 @@
+[package]
+name = "feeling-cut"
+version = "1.0.0"
+edition = "2021"
+description = "Feeling Cut - 纯 Rust 原生视频剪辑器"
+
+[dependencies]
+eframe = { version = "=0.29.1", default-features = false, features = ["wgpu", "default_fonts", "accesskit"] }
+egui = "=0.29.1"
+image = { version = "=0.25.10", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif"] }
+rfd = "=0.15.4"
+pollster = "0.4"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+cpal = "=0.15.3"
+
+[build-dependencies]
+winresource = "0.1"
+
+[patch.crates-io]
+egui-winit = { path = "vendor/egui-winit" }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+strip = "symbols"

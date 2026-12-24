@@ -1,0 +1,17 @@
+# 模型权重（约 3.7 GB，由 installer/下载内置模型.bat 下载）
+*.safetensors
+*.bin
+
+# Rust 构建产物
+/target/
+
+# 运行与打包输出
+/output/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 系统文件
+.DS_Store
+Thumbs.db
